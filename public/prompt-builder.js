@@ -17,7 +17,17 @@ const download = document.querySelector("#download");
 const expand = document.querySelector("#expand");
 const expanded = document.querySelector("#expanded-preview");
 const copy = document.querySelector(".preview-card .copy-prompt");
+const edit = document.querySelector("#edit");
+const editor = document.querySelector("#editor");
+const draft = editor.querySelector("textarea");
+const apply = document.querySelector("#apply-edits");
 let prompt = "";
+
+function enableActions(enabled) {
+  for (const button of [edit, download, expand, copy]) {
+    button.disabled = !enabled;
+  }
+}
 
 function updateCount() {
   document.querySelector("#task-count").textContent = `${task.value.length}/500`;
@@ -28,7 +38,8 @@ function render(text) {
   prompt = text;
   preview.replaceChildren();
   preview.classList.remove("outdated");
-  download.disabled = expand.disabled = copy.disabled = !text;
+  enableActions(Boolean(text));
+  copy.querySelector("span").textContent = "Copy prompt";
   stats.textContent = "";
   if (!text) {
     preview.textContent = "Describe your use case and select Generate prompt to see your template here.";
@@ -36,8 +47,9 @@ function render(text) {
   }
 
   // Highlight only the section headings. Keep the exported text identical to the preview.
-  for (const part of text.split(/^(# (?:Role|Rules|Output format))$/gm)) {
-    if (part.startsWith("# ")) {
+  const parts = text.split(/^(# (?:Role|Rules|Output format))$/gm);
+  for (const [index, part] of parts.entries()) {
+    if (index % 2) {
       const heading = document.createElement("strong");
       heading.textContent = part;
       preview.append(heading);
@@ -46,7 +58,8 @@ function render(text) {
     }
   }
   preview.scrollTop = 0;
-  stats.textContent = `${text.split(/\s+/).filter(word => word !== "#").length} words · ${text.length} characters`;
+  const words = text.split(/\s+/).filter(word => !/^(#|\d+\.)$/.test(word)).length;
+  stats.textContent = `${words} ${words === 1 ? "word" : "words"} · ${text.length} characters`;
 }
 
 function generate() {
@@ -59,7 +72,7 @@ form.addEventListener("input", () => {
   if (!prompt) return;
   preview.classList.add("outdated");
   stats.textContent = "Generate to update the preview";
-  download.disabled = expand.disabled = copy.disabled = true;
+  enableActions(false);
 });
 
 form.addEventListener("submit", event => {
@@ -97,6 +110,19 @@ for (const button of document.querySelectorAll("[data-example]")) {
   });
 }
 
+edit.addEventListener("click", () => {
+  draft.value = prompt;
+  apply.disabled = false;
+  editor.showModal();
+  draft.setSelectionRange(0, 0);
+  draft.scrollTop = 0;
+});
+draft.addEventListener("input", () => { apply.disabled = !draft.value.trim(); });
+apply.addEventListener("click", () => {
+  render(draft.value.trim());
+  editor.close();
+});
+
 download.addEventListener("click", () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([prompt], { type: "text/plain;charset=utf-8" }));
@@ -107,6 +133,7 @@ download.addEventListener("click", () => {
 
 expand.addEventListener("click", () => {
   expanded.querySelector(".prompt-text").replaceChildren(...preview.cloneNode(true).childNodes);
+  expanded.querySelector(".prompt-text").scrollTop = 0;
   expanded.querySelector("[role=status]").textContent = "";
   expanded.showModal();
 });
@@ -126,6 +153,7 @@ for (const button of document.querySelectorAll(".copy-prompt")) {
     try {
       await navigator.clipboard.writeText(prompt);
       label.textContent = "Copied!";
+      status.textContent = panel === expanded ? "Copied to clipboard" : stats.textContent;
       clearTimeout(timer);
       timer = setTimeout(() => { label.textContent = "Copy prompt"; }, 2000);
     } catch {

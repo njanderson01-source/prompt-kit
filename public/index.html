@@ -39,7 +39,7 @@
     </div>
 
     <div class="builder-grid">
-      <form id="prompt-form" class="builder-card">
+      <form id="prompt-form" class="builder-card" method="dialog">
         <div class="builder-header">
           <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m6 0h9M3 12h10m6 0h2M3 18h2m6 0h10"/><circle cx="9" cy="6" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="8" cy="18" r="2.5"/></svg>Prompt setup</h2>
           <button type="button" class="text-button" id="prompt-reset">
@@ -93,6 +93,7 @@
         <div class="builder-header">
           <h2 id="preview-heading" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Prompt preview</h2>
           <div class="preview-actions">
+            <button type="button" id="edit" title="Edit prompt" aria-label="Edit prompt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5"/></svg></button>
             <button type="button" id="download" title="Download .txt" aria-label="Download prompt as text"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></button>
             <button type="button" id="expand" title="Expand preview" aria-label="Expand preview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
           </div>
@@ -123,10 +124,21 @@
       <ol>
         <li>Describe the task and audience, or pick an example.</li>
         <li>Choose a tone and format. Add any extra rules, one per line.</li>
-        <li>Select <strong>Generate prompt</strong>. Review the template for conflicting instructions or missing details.</li>
+        <li>Select <strong>Generate prompt</strong>. Use the pencil to correct the suggested role and resolve any conflicting instructions. Generating again replaces your edits.</li>
         <li>Copy it into your AI tool’s <strong>System</strong> or <strong>Instructions</strong> field. Test it with a typical request and one that’s missing information.</li>
       </ol>
       <p>Templates are built locally, without sending your text to an AI. Download a copy before reloading the page.</p>
+    </div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <div class="builder-header">
+      <h2 id="edit-title">Edit prompt</h2>
+      <button type="button" aria-label="Cancel"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <textarea aria-label="Prompt text" autofocus rows="16" spellcheck="false"></textarea>
+    <div class="preview-footer">
+      <span>Generating again replaces these edits.</span>
+      <button type="button" id="apply-edits" class="generate">Apply edits</button>
     </div>
   </dialog>
   <dialog id="expanded-preview" aria-labelledby="expanded-title">
