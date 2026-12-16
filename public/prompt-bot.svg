@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 160" fill="none" stroke="#221e35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The pencil trail -->
+  <path d="M3 103c12 32 67 39 68 9 .7-23-48 3-12 22 12 6 24 4 43-4" stroke-width="1.9" stroke-dasharray="5 5"/>
+  <path d="m37 64 3 10 10 3-10 3-3 11-3-11-10-3 10-3Z" fill="#bca9ff" stroke-width="2"/>
+  <path d="M96 31v13m-6-6h12m175 55v12m-6-6h12" stroke="#7754dd"/>
+  <path d="m267 31 4 14 13 4-13 4-4 14-4-14-13-4 13-4Z" fill="#ffd669" stroke-width="2.2"/>
+  <circle cx="300" cy="75" r="2.6" fill="#2b2642" stroke="none"/>
+  <circle cx="68" cy="55" r="2.3" fill="#2b2642" stroke="none"/>
+  <path d="m129 22-6-9m-2 19-11-4M250 119l13 4m-22 7 7 7" stroke-width="2.3"/>
+  <ellipse cx="184" cy="150" rx="44" ry="4.4" fill="#e4def7" stroke="none"/>
+  <!-- Floating body and arm -->
+  <path d="M171 91c-19-3-32 7-39 19l12 9 34-15Z" fill="#a68bf8"/>
+  <path d="M202 96q24-1 32 13 5 10-4 16-10 6-18-6l-14-8Z" fill="#b39afd"/>
+  <path d="M224 104q14 9 6 16" stroke="white" stroke-width="3"/>
+  <path d="M155 90c-3 10-5 24 3 35 8 12 31 16 42 7 12-10 16-22 16-35Z" fill="#ad93ff"/>
+  <path d="M156 98c-7 34 34 45 45 5Z" fill="#f7f5ff" stroke="none"/>
+  <path d="m177 112 5 1" stroke="#7045f4" stroke-width="5"/>
+  <!-- Headset, antenna and visor -->
+  <g transform="rotate(10 187 66)">
+    <path d="M197 33q2-16 13-21"/>
+    <circle cx="212" cy="10" r="6.2" fill="#b194ff"/>
+    <rect x="128" y="52" width="22" height="28" rx="10" fill="#936df8"/>
+    <rect x="137" y="28" width="103" height="72" rx="31" fill="#bca6ff"/>
+    <rect x="139" y="30" width="90" height="65" rx="29" fill="#f8f7ff" stroke="none"/>
+    <path d="M148 46q6-12 23-12h14" stroke="#fff" stroke-width="4"/>
+    <rect x="229" y="51" width="17" height="27" rx="8.5" fill="#9871f8"/>
+    <path d="M237 57q4 0 4 7" stroke="#e0d7ff" stroke-width="2.5"/>
+    <rect x="144" y="43" width="76" height="43" rx="20" fill="#29233f"/>
+    <path d="M159 50q7-4 17-3" stroke="#534772" stroke-width="3"/>
+    <path d="M162 61v7m35-7v7" stroke="white" stroke-width="6.5"/>
+    <path d="M174 69q5.5 7 11 0" stroke="white" stroke-width="2.7"/>
+    <path d="M154 71h5m41 0h5" stroke="#ffb6cb" stroke-width="3.4"/>
+  </g>
+  <!-- Pencil and mitten -->
+  <g transform="translate(100 131) rotate(-59)">
+    <path d="M0 0 20-9h65V9H20Z" fill="#ffdc77"/>
+    <path d="M20 3h65v5H20Z" fill="#ffa74c" stroke="none"/>
+    <path d="M0 0 20-9q-4 4 0 9-4 4 0 9Z" fill="#fff2da"/>
+    <path d="m0 0 8-3v6Z" fill="#221e35"/>
+    <path d="M85-9h6q9 0 9 9t-9 9h-6Z" fill="#ff9d99"/>
+    <path d="M78-9h7V9h-7Z" fill="#fff"/>
+    <path d="M21-2h52" stroke="#fff2af" stroke-width="2"/>
+  </g>
+  <path d="M145 107c4-5-2-10-7-12-9-3-16 7-12 15 4 7 18 11 21 3q1-4-2-6Z" fill="#b8a0ff"/>
+  <path d="M142 103c-1-4-9-8-12-1-4 6 6 12 12 10" fill="#fff" stroke="none"/>
+  <path d="m145 107-4-2" stroke-width="2"/>
+</svg>

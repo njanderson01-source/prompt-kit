@@ -1,0 +1,9 @@
+{
+  "name": "prompt-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "offline": "node scripts/offline.mjs"
+  }
+}

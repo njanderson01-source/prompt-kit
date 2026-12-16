@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf9f6" />
+  <meta name="description" content="Turn a use case into a reusable system prompt with a role, rules and output format. No account or API key needed." />
+  <title>PromptKit — System prompt generator</title>
+  <link rel="icon" href="./logo.svg" />
+  <link rel="stylesheet" href="./builder.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
+    <symbol id="sparkles" viewBox="0 0 24 24"><path d="M10 3c1.4 6.6 2.8 8 9 9.5-6.2 1.4-7.6 2.8-9 9.5-1.4-6.7-2.8-8.1-9-9.5C7.2 11 8.6 9.6 10 3ZM19 1v6m-3-3h6m-2 13v4m-2-2h4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+  </svg>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand"><img src="./logo.svg" width="36" height="36" alt="" />PromptKit</div>
+      <button type="button" id="examples-button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+        Examples
+      </button>
+      <button type="button" class="help-button" id="prompt-help">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.4c-1.2.6-1.4 1.1-1.4 2.1m0 3h.01"/></svg>
+        How to use
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="builder-intro">
+      <div>
+        <h1>System prompt generator</h1>
+        <p>Describe your use case and get a ready-to-use system prompt.</p>
+      </div>
+      <img src="./prompt-bot.svg" width="316" height="160" alt="" />
+    </div>
+
+    <div class="builder-grid">
+      <form id="prompt-form" class="builder-card" method="dialog">
+        <div class="builder-header">
+          <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m6 0h9M3 12h10m6 0h2M3 18h2m6 0h10"/><circle cx="9" cy="6" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="8" cy="18" r="2.5"/></svg>Prompt setup</h2>
+          <button type="button" class="text-button" id="prompt-reset">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset
+          </button>
+        </div>
+        <div class="setup-fields">
+          <div>
+            <label for="use-case">What should the AI do?</label>
+            <div class="task-input">
+              <textarea id="use-case" name="task" maxlength="500" required rows="3" placeholder="Describe the task and who it’s for…"></textarea>
+              <span id="task-count"></span>
+            </div>
+            <div class="example-list">
+              Try:
+              <button type="button" data-example="tutor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9 12 4l11 5-11 5ZM6 12v5q6 4 12 0v-5m4-2v6"/></svg>Tutor</button>
+              <button type="button" data-example="support"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v5q0 4-8 4"/><rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/></svg>Support</button>
+              <button type="button" data-example="writer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5"/></svg>Writer</button>
+            </div>
+          </div>
+          <div class="prompt-options">
+            <div>
+              <label for="tone">Tone</label>
+              <select id="tone" name="tone">
+                <option value="friendly">Friendly</option>
+                <option value="professional">Professional</option>
+                <option value="concise">Concise</option>
+                <option value="playful">Playful</option>
+              </select>
+            </div>
+            <div>
+              <label for="output-format">Output format</label>
+              <select id="output-format" name="format">
+                <option value="markdown">Markdown</option>
+                <option value="bullets">Bullet points</option>
+                <option value="steps">Step-by-step</option>
+                <option value="text">Plain text</option>
+                <option value="json">JSON</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="extra-rules">Additional rules <span>(optional)</span></label>
+            <textarea id="extra-rules" name="rules" maxlength="1000" rows="2" placeholder="e.g. Keep answers under 150 words."></textarea>
+          </div>
+          <button type="submit" class="generate"><svg class="icon" aria-hidden="true"><use href="#sparkles"/></svg>Generate prompt</button>
+        </div>
+      </form>
+
+      <section class="builder-card preview-card" aria-labelledby="preview-heading">
+        <div class="builder-header">
+          <h2 id="preview-heading" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Prompt preview</h2>
+          <div class="preview-actions">
+            <button type="button" id="edit" title="Edit prompt" aria-label="Edit prompt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5"/></svg></button>
+            <button type="button" id="download" title="Download .txt" aria-label="Download prompt as text"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></button>
+            <button type="button" id="expand" title="Expand preview" aria-label="Expand preview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+          </div>
+        </div>
+        <div id="prompt-preview" class="prompt-text" tabindex="0"></div>
+        <div class="preview-footer">
+          <span id="prompt-stats" role="status"></span>
+          <button type="button" class="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+        </div>
+      </section>
+    </div>
+    <p class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Your prompts stay in your browser.</p>
+  </main>
+  <dialog id="example-picker" aria-labelledby="examples-title">
+    <div class="builder-header">
+      <h2 id="examples-title">Choose a use case</h2>
+      <button type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="example-options"></div>
+  </dialog>
+  <dialog id="builder-help" aria-labelledby="help-title">
+    <div class="builder-header">
+      <h2 id="help-title">How to use the prompt builder</h2>
+      <button type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="help-content">
+      <p>A system prompt tells an AI how to respond throughout a conversation. It sets its role, the rules to follow and the format of its answers.</p>
+      <ol>
+        <li>Describe the task and audience, or pick an example.</li>
+        <li>Choose a tone and format. Add any extra rules, one per line.</li>
+        <li>Select <strong>Generate prompt</strong>. Use the pencil to correct the suggested role and resolve any conflicting instructions. Generating again replaces your edits.</li>
+        <li>Copy it into your AI tool’s <strong>System</strong> or <strong>Instructions</strong> field. Test it with a typical request and one that’s missing information.</li>
+      </ol>
+      <p>Templates are built locally, without sending your text to an AI. Download a copy before reloading the page.</p>
+    </div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <div class="builder-header">
+      <h2 id="edit-title">Edit prompt</h2>
+      <button type="button" aria-label="Cancel"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <textarea aria-label="Prompt text" autofocus rows="16" spellcheck="false"></textarea>
+    <div class="preview-footer">
+      <span>Generating again replaces these edits.</span>
+      <button type="button" id="apply-edits" class="generate">Apply edits</button>
+    </div>
+  </dialog>
+  <dialog id="expanded-preview" aria-labelledby="expanded-title">
+    <div class="builder-header">
+      <h2 id="expanded-title">System prompt</h2>
+      <button type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="prompt-text" tabindex="0"></div>
+    <div class="preview-footer">
+      <span role="status"></span>
+      <button type="button" class="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./prompt-builder.js"></script>
+</body>
+</html>
